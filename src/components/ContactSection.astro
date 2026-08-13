@@ -1,0 +1,173 @@
+---
+---
+
+<section id="audit" class="audit-section">
+  <div class="container">
+    <div class="audit-card glass-card">
+      <div class="audit-grid">
+        <div class="audit-info">
+          <div class="badge">Limited Roster Spots</div>
+          <h2 class="heading-md">Schedule Your $1,500 Quick-Win AI Workflow Audit</h2>
+          <p class="subtext">
+            We work with a maximum of 3 active retainer clients at a time to maintain high-touch operational integration. 
+          </p>
+
+          <div class="audit-features">
+            <div class="feat-item">
+              <span class="feat-icon">⚡</span>
+              <div>
+                <strong>3-Day Turnaround</strong>
+                <p>Full mapping of your manual operational drag.</p>
+              </div>
+            </div>
+            <div class="feat-item">
+              <span class="feat-icon">🛡️</span>
+              <div>
+                <strong>100% ROI Guarantee</strong>
+                <p>If we don't locate at least $10k/mo in wasted human operational hours, the audit is free.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="audit-form" onsubmit="event.preventDefault(); alert('Audit Diagnostic Request Received! We will contact you within 4 hours.');">
+          <h3>Request Operational Audit</h3>
+          
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Alex Morgan" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" placeholder="alex@company.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company & Annual Revenue</label>
+            <input type="text" id="company" placeholder="Acme Logistics ($3M Revenue)" required />
+          </div>
+
+          <div class="form-group">
+            <label for="bottleneck">Primary Operational Bottleneck</label>
+            <textarea id="bottleneck" rows="3" placeholder="e.g. Account managers spend 15 hrs/wk manually copying data between CRM, email, and proposal software." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full">
+            Submit Audit Request ($1,500)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .audit-section {
+    padding-bottom: 8rem;
+  }
+
+  .audit-card {
+    max-width: 1050px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(17, 24, 39, 0.95) 0%, rgba(9, 13, 22, 0.95) 100%);
+    border-color: rgba(16, 185, 129, 0.2);
+  }
+
+  .audit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .audit-info .subtext {
+    margin-bottom: 2.5rem;
+  }
+
+  .audit-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .feat-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .feat-icon {
+    font-size: 1.5rem;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.5rem;
+    border-radius: 8px;
+  }
+
+  .feat-item strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .feat-item p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .audit-form {
+    background: rgba(9, 13, 22, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .audit-form h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .form-group input, .form-group textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-emerald);
+  }
+
+  .w-full {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 868px) {
+    .audit-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

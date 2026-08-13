@@ -1,0 +1,87 @@
+---
+---
+
+<header class="navbar">
+  <div class="container nav-container">
+    <a href="#" class="brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-text">Automated Systems <span class="highlight">Architects</span></span>
+    </a>
+    
+    <nav class="nav-links">
+      <a href="#positioning">Operational Leverage</a>
+      <a href="#roi-calculator">ROI Calculator</a>
+      <a href="#icp">Target ICP</a>
+      <a href="#offer">The Retainer</a>
+      <a href="#audit" class="btn btn-primary btn-sm">Book $1.5k Diagnostic</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.1rem 0;
+  }
+
+  .nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-icon {
+    font-size: 1.2rem;
+  }
+
+  .highlight {
+    color: var(--accent-emerald);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--text-primary);
+  }
+
+  .btn-sm {
+    padding: 0.5rem 1.1rem;
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 868px) {
+    .nav-links {
+      display: none;
+    }
+  }
+</style>

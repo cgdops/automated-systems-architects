@@ -1,0 +1,223 @@
+---
+---
+
+<section id="roi-calculator" class="roi-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="badge">Operational ROI Calculator</div>
+      <h2 class="heading-md">See How Much Human Labor You Can Recover</h2>
+      <p class="subtext">
+        For a $2M–$15M business, paying $3,000/month to reclaim hundreds of high-cost operational hours is a trivial financial decision.
+      </p>
+    </div>
+
+    <div class="calculator-card glass-card">
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="input-group">
+            <label for="team-size">Number of Account Managers / Ops Staff</label>
+            <div class="range-wrapper">
+              <input type="range" id="team-size" min="2" max="50" value="10" />
+              <span id="team-size-val" class="slider-val">10 employees</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="hourly-rate">Average Fully-Loaded Employee Cost ($/hr)</label>
+            <div class="range-wrapper">
+              <input type="range" id="hourly-rate" min="30" max="150" value="50" step="5" />
+              <span id="hourly-rate-val" class="slider-val">$50 / hr</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="manual-hours">Manual Repetitive Hours per Employee / Week</label>
+            <div class="range-wrapper">
+              <input type="range" id="manual-hours" min="5" max="25" value="12" />
+              <span id="manual-hours-val" class="slider-val">12 hrs / wk</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <div class="results-header">Monthly Operational Impact</div>
+          
+          <div class="res-row">
+            <span>Current Wasted Monthly Labor Cost:</span>
+            <span id="res-monthly-loss" class="res-highlight text-red">$24,000</span>
+          </div>
+
+          <div class="res-row">
+            <span>Embedded AI Ops Retainer:</span>
+            <span class="res-highlight">$3,000 / mo</span>
+          </div>
+
+          <div class="res-divider"></div>
+
+          <div class="res-row res-total">
+            <span>Estimated Monthly Net Savings / Recovered Capacity:</span>
+            <span id="res-net-savings" class="res-huge text-emerald">$21,000 / mo</span>
+          </div>
+
+          <a href="#audit" class="btn btn-primary w-full">
+            Reclaim This Capacity ($1,500 Diagnostic Audit)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function updateCalc() {
+    const teamSize = parseInt((document.getElementById('team-size') as HTMLInputElement).value);
+    const hourlyRate = parseInt((document.getElementById('hourly-rate') as HTMLInputElement).value);
+    const manualHours = parseInt((document.getElementById('manual-hours') as HTMLInputElement).value);
+
+    document.getElementById('team-size-val')!.textContent = `${teamSize} employees`;
+    document.getElementById('hourly-rate-val')!.textContent = `$${hourlyRate} / hr`;
+    document.getElementById('manual-hours-val')!.textContent = `${manualHours} hrs / wk`;
+
+    const totalWeeklyHours = teamSize * manualHours;
+    const monthlyWastedCost = totalWeeklyHours * 4.33 * hourlyRate;
+    const retainerCost = 3000;
+    const netSavings = Math.max(0, monthlyWastedCost - retainerCost);
+
+    document.getElementById('res-monthly-loss')!.textContent = `$${Math.round(monthlyWastedCost).toLocaleString()}`;
+    document.getElementById('res-net-savings')!.textContent = `$${Math.round(netSavings).toLocaleString()} / mo`;
+  }
+
+  document.getElementById('team-size')?.addEventListener('input', updateCalc);
+  document.getElementById('hourly-rate')?.addEventListener('input', updateCalc);
+  document.getElementById('manual-hours')?.addEventListener('input', updateCalc);
+</script>
+
+<style>
+  .text-center {
+    text-align: center;
+  }
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .calculator-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: rgba(17, 24, 39, 0.85);
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .calc-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .input-group label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .range-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent-emerald);
+  }
+
+  .slider-val {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-emerald);
+    min-width: 110px;
+    text-align: right;
+  }
+
+  .calc-results {
+    background: rgba(9, 13, 22, 0.7);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .results-header {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.75rem;
+  }
+
+  .res-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+
+  .res-highlight {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .text-red {
+    color: #f87171;
+  }
+
+  .text-emerald {
+    color: var(--accent-emerald);
+  }
+
+  .res-divider {
+    height: 1px;
+    background: var(--border-color);
+  }
+
+  .res-total {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .res-huge {
+    font-size: 1.85rem;
+    font-weight: 800;
+  }
+
+  .w-full {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .calc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

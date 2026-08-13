@@ -1,0 +1,116 @@
+---
+---
+
+<section class="comparison-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="badge">Strategic Shift</div>
+      <h2 class="heading-md">Reframing Technical Tasks into Operational ROI</h2>
+      <p class="subtext">
+        Transactional vendors sell billable hours or Zapier configurations. We deliver operational outcomes that scale capacity.
+      </p>
+    </div>
+
+    <div class="matrix-card glass-card">
+      <div class="matrix-header">
+        <div class="col-title old">Old Vendor Thinking (Technical Hours)</div>
+        <div class="col-title new">Automated Systems Architects (Operational ROI)</div>
+      </div>
+
+      <div class="matrix-row">
+        <div class="matrix-cell old">"I set up n8n workflows and integrate LLM APIs into your CRM."</div>
+        <div class="matrix-cell new">"Automate lead triage so incoming inquiries get contextual responses in 30 seconds instead of 4 hours."</div>
+      </div>
+
+      <div class="matrix-row">
+        <div class="matrix-cell old">"I build custom RAG pipelines and vector database search tools."</div>
+        <div class="matrix-cell new">"Convert company SOPs into an internal AI assistant that slashes onboarding time by 50%."</div>
+      </div>
+
+      <div class="matrix-row">
+        <div class="matrix-cell old">"I automate your web form submissions and webhook triggers."</div>
+        <div class="matrix-cell new">"Eliminate 15 hours/week of manual data entry per manager so your account team handles double the client load."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .text-center {
+    text-align: center;
+  }
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .matrix-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .matrix-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(9, 13, 22, 0.9);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .col-title {
+    padding: 1.25rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .col-title.old {
+    color: var(--text-muted);
+  }
+
+  .col-title.new {
+    color: var(--accent-emerald);
+  }
+
+  .matrix-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .matrix-row:last-child {
+    border-bottom: none;
+  }
+
+  .matrix-cell {
+    padding: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .matrix-cell.old {
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .matrix-cell.new {
+    color: var(--text-primary);
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.03);
+    border-left: 1px solid var(--border-color);
+  }
+
+  @media (max-width: 768px) {
+    .matrix-header, .matrix-row {
+      grid-template-columns: 1fr;
+    }
+
+    .matrix-cell.new {
+      border-left: none;
+      border-top: 1px solid var(--border-color);
+    }
+  }
+</style>
